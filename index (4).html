@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Health OS"/>
+<meta name="theme-color" content="#10b981"/>
+<title>Kyle Health OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #080d1a;
+  --bg2: #0d1525;
+  --surface: rgba(255,255,255,0.04);
+  --surface2: rgba(255,255,255,0.08);
+  --green: #10b981;
+  --green2: #34d399;
+  --amber: #f59e0b;
+  --amber2: #fbbf24;
+  --red: #ef4444;
+  --blue: #60a5fa;
+  --purple: #a78bfa;
+  --text: #e8e3d8;
+  --muted: #6b7280;
+  --muted2: #9ca3af;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --serif: 'DM Serif Display', Georgia, serif;
+  --mono: 'DM Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%; overflow: hidden;
+  background: var(--bg); color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+#app {
+  display: flex; flex-direction: column;
+  height: 100vh; height: 100dvh;
+  max-width: 480px; margin: 0 auto;
+  position: relative; overflow: hidden;
+}
+
+/* CONNECT SCREEN */
+#connect-screen {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: 100vh; padding: 32px 24px;
+  background: linear-gradient(160deg, #080d1a 0%, #0d1f3c 100%);
+}
+.connect-icon { font-size: 56px; margin-bottom: 16px; }
+.connect-title { font-family: var(--serif); font-size: 30px; color: #f0ebe0; text-align: center; margin-bottom: 8px; }
+.connect-sub { font-size: 14px; color: var(--muted2); text-align: center; line-height: 1.6; margin-bottom: 32px; }
+.connect-steps {
+  width: 100%; background: rgba(255,255,255,0.04); border: 1px solid var(--border2);
+  border-radius: 14px; padding: 16px; margin-bottom: 24px;
+}
+.connect-step { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
+.connect-step:last-child { margin-bottom: 0; }
+.step-num {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--green);
+  color: #000; font-family: var(--mono); font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+}
+.step-text { font-size: 13px; color: var(--muted2); line-height: 1.5; }
+.step-text a { color: var(--green); text-decoration: none; }
+.token-input {
+  width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border2);
+  border-radius: 12px; padding: 14px 16px; color: var(--text);
+  font-family: var(--mono); font-size: 13px; outline: none; margin-bottom: 12px;
+}
+.token-input:focus { border-color: rgba(16,185,129,0.5); }
+.connect-btn {
+  width: 100%; padding: 15px; background: var(--green); color: #000;
+  border: none; border-radius: 12px; font-family: var(--mono); font-size: 13px;
+  font-weight: 700; cursor: pointer; letter-spacing: 0.06em;
+}
+.connect-btn:active { background: var(--green2); }
+.connect-error { color: var(--red); font-size: 12px; font-family: var(--mono); text-align: center; margin-top: 8px; }
+
+/* HEADER */
+#header {
+  padding: calc(var(--safe-top) + 12px) 16px 12px;
+  background: linear-gradient(180deg, rgba(16,185,129,0.12) 0%, transparent 100%);
+  border-bottom: 1px solid rgba(16,185,129,0.15);
+  flex-shrink: 0;
+}
+.header-row { display: flex; justify-content: space-between; align-items: flex-start; }
+.header-left .eyebrow { font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em; color: var(--green); text-transform: uppercase; }
+.header-left .date { font-family: var(--serif); font-size: 24px; color: #f0ebe0; margin-top: 1px; line-height: 1; }
+.sober-badge {
+  text-align: center; background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.35); border-radius: 12px; padding: 7px 13px; flex-shrink: 0;
+}
+.sober-badge .num { font-family: var(--serif); font-size: 28px; color: var(--green); line-height: 1; }
+.sober-badge .lbl { font-family: var(--mono); font-size: 8px; color: var(--green2); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+.prog-row { display: flex; gap: 10px; margin-top: 12px; }
+.prog-item { flex: 1; }
+.prog-lbl { font-family: var(--mono); font-size: 8px; color: var(--muted); margin-bottom: 3px; }
+.prog-track { height: 3px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
+.prog-fill.meals { background: linear-gradient(90deg, var(--green), var(--green2)); }
+.prog-fill.workout { background: linear-gradient(90deg, var(--amber), var(--amber2)); }
+.sync-dot {
+  display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green); margin-left: 6px; vertical-align: middle;
+}
+.sync-dot.syncing { background: var(--amber); animation: pulse 1s infinite; }
+.sync-dot.error { background: var(--red); }
+
+/* NAV */
+#nav {
+  display: flex; flex-shrink: 0;
+  background: rgba(0,0,0,0.4); border-bottom: 1px solid var(--border);
+}
+.nav-btn {
+  flex: 1; padding: 9px 2px 7px; background: none; border: none; cursor: pointer;
+  font-family: var(--mono); font-size: 8px; letter-spacing: 0.04em;
+  color: var(--muted); border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.nav-btn .icon { font-size: 18px; line-height: 1; }
+.nav-btn.active { color: var(--green); border-bottom-color: var(--green); }
+.nav-btn.active.amber { color: var(--amber); border-bottom-color: var(--amber); }
+.nav-btn.active.purple { color: var(--purple); border-bottom-color: var(--purple); }
+
+/* SCROLL */
+#scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: calc(var(--safe-bot) + 20px); }
+#scroll::-webkit-scrollbar { display: none; }
+
+/* CARDS & COMMON */
+.card { margin: 8px 14px 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+.sec-head { padding: 14px 14px 6px; display: flex; align-items: center; gap: 8px; }
+.sec-line { flex: 1; height: 1px; background: rgba(255,255,255,0.07); }
+.sec-text { font-family: var(--mono); font-size: 8px; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+.check-row {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border); cursor: pointer;
+}
+.check-row:last-child { border-bottom: none; }
+.check-row:active { background: rgba(255,255,255,0.03); }
+.circle {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  border: 2px solid rgba(255,255,255,0.18);
+  display: flex; align-items: center; justify-content: center; font-size: 11px;
+  transition: all 0.15s;
+}
+.circle.done { background: var(--green); border-color: var(--green); color: #000; font-weight: 700; }
+.circle.amber-done { background: var(--amber); border-color: var(--amber); color: #000; font-weight: 700; }
+.circle.num { background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.3); color: var(--amber); font-family: var(--mono); font-size: 10px; font-weight: 600; }
+.check-main { flex: 1; }
+.check-title { font-size: 14px; font-weight: 500; }
+.check-title.done { color: var(--muted); text-decoration: line-through; }
+.check-detail { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 1px; }
+.check-note { font-size: 11px; color: var(--amber); margin-top: 2px; }
+
+/* STATS GRID */
+.stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin: 8px 14px 0; }
+.stat-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 6px; text-align: center; }
+.stat-val { font-family: var(--serif); font-size: 19px; line-height: 1; }
+.stat-lbl { font-family: var(--mono); font-size: 7px; color: var(--muted); margin-top: 2px; }
+.stat-status { font-family: var(--mono); font-size: 7px; margin-top: 2px; }
+
+/* THEME BANNER */
+.theme-banner {
+  margin: 8px 14px 0;
+  background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(16,185,129,0.08));
+  border: 1px solid rgba(245,158,11,0.2); border-radius: 12px; padding: 12px 14px;
+}
+
+/* WORKOUT BANNER */
+.wk-banner {
+  margin: 8px 14px 0; padding: 12px 14px;
+  background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.18); border-radius: 12px;
+}
+.wk-tip {
+  margin-top: 8px; padding: 8px 10px; background: rgba(245,158,11,0.07);
+  border-radius: 8px; font-size: 12px; color: #fbbf24; line-height: 1.5; font-style: italic;
+}
+.intensity-badge {
+  padding: 3px 9px; border-radius: 20px; font-family: var(--mono); font-size: 9px;
+  background: rgba(0,0,0,0.35); flex-shrink: 0;
+}
+
+/* DAY PILLS */
+.day-pills { display: flex; gap: 6px; overflow-x: auto; padding: 12px 14px 0; }
+.day-pills::-webkit-scrollbar { display: none; }
+.day-pill {
+  flex-shrink: 0; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border2);
+  background: var(--surface); cursor: pointer; font-family: var(--mono); font-size: 10px;
+  color: var(--muted2); transition: all 0.15s;
+}
+.day-pill.ag { background: var(--green); border-color: var(--green); color: #000; font-weight: 700; }
+.day-pill.aa { background: var(--amber); border-color: var(--amber); color: #000; font-weight: 700; }
+.day-pill.today-mark { border-color: rgba(16,185,129,0.4); color: var(--green2); }
+
+/* MEAL CARDS */
+.meal-wrap { margin: 6px 14px 0; }
+.meal-header {
+  display: flex; align-items: center; gap: 10px; padding: 10px 13px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px 12px 0 0;
+  border-bottom: none;
+}
+.meal-body {
+  display: none; padding: 10px 13px 12px;
+  background: rgba(0,0,0,0.2); border: 1px solid var(--border); border-top: none;
+  border-radius: 0 0 8px 8px;
+}
+.meal-log {
+  padding: 8px 13px 10px;
+  background: rgba(16,185,129,0.05); border: 1px solid rgba(16,185,129,0.15);
+  border-top: none; border-radius: 0 0 12px 12px;
+}
+.log-lbl { font-family: var(--mono); font-size: 8px; color: var(--green); letter-spacing: 0.12em; margin-bottom: 5px; }
+.log-input {
+  width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px; padding: 7px 10px; color: var(--text); font-family: var(--sans);
+  font-size: 13px; outline: none; resize: none; line-height: 1.4;
+}
+.log-input:focus { border-color: rgba(16,185,129,0.4); }
+
+/* INGREDIENTS */
+.ingredient { display: flex; gap: 7px; align-items: flex-start; margin-bottom: 5px; font-size: 12px; color: #d1d5db; }
+.dot-g { color: var(--green); flex-shrink: 0; font-size: 14px; line-height: 1.2; }
+.macro-row { display: flex; gap: 5px; margin-top: 8px; flex-wrap: wrap; }
+.macro-chip { padding: 4px 8px; border-radius: 7px; background: rgba(255,255,255,0.05); text-align: center; flex: 1; min-width: 50px; }
+.macro-val { font-family: var(--serif); font-size: 14px; }
+.macro-lbl { font-family: var(--mono); font-size: 7px; color: var(--muted); }
+
+/* SHOP */
+.shop-item { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid rgba(255,255,255,0.04); cursor: pointer; }
+.shop-item:active { background: rgba(255,255,255,0.03); }
+.shop-check { width: 19px; height: 19px; border-radius: 4px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.15); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 11px; transition: all 0.15s; }
+.shop-check.done { background: var(--green); border-color: var(--green); color: #000; font-weight: 700; }
+.shop-text { font-size: 13px; color: var(--muted2); }
+.shop-text.done { color: var(--muted); text-decoration: line-through; }
+
+/* WEEK */
+.week-row { margin: 6px 14px 0; padding: 12px 14px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.week-row.today { border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.06); }
+.week-row:active { background: var(--surface2); }
+
+/* FLEX TAB */
+.flex-cat { margin: 8px 14px 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.flex-cat-hdr { padding: 12px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; background: var(--surface); }
+.flex-cat-hdr:active { background: var(--surface2); }
+.flex-cat-body { display: none; border-top: 1px solid var(--border); }
+.flex-routine { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.flex-routine:last-child { border-bottom: none; }
+.flex-routine-name { font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+.flex-routine-dur { font-family: var(--mono); font-size: 8px; color: var(--amber); letter-spacing: 0.1em; margin-bottom: 5px; }
+.flex-routine-inst { font-size: 12px; color: var(--muted2); line-height: 1.55; }
+.flex-log-area { margin: 8px 14px 0; padding: 10px 12px; background: rgba(167,139,250,0.06); border: 1px solid rgba(167,139,250,0.2); border-radius: 10px; }
+
+/* PHOTOS */
+.photo-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 10px 14px 0; padding: 20px; border-radius: 14px; cursor: pointer; background: linear-gradient(135deg,rgba(16,185,129,0.1),rgba(52,211,153,0.05)); border: 2px dashed rgba(16,185,129,0.35); gap: 6px; }
+.photo-btn:active { background: rgba(16,185,129,0.15); }
+.photo-entry { margin: 8px 14px 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+.photo-thumb { width: 100%; height: 200px; object-fit: cover; display: block; }
+.photo-meta { padding: 10px 13px; }
+.photo-empty { margin: 30px 14px; text-align: center; padding: 30px 20px; border: 1px dashed rgba(255,255,255,0.1); border-radius: 14px; }
+
+/* SOBER CARD */
+.sober-card { margin: 14px 14px 0; padding: 18px 14px; border-radius: 12px; text-align: center; background: linear-gradient(135deg,rgba(16,185,129,0.12),rgba(52,211,153,0.04)); border: 1px solid rgba(16,185,129,0.25); }
+
+/* PHOTO MODAL */
+#photo-modal { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.96); flex-direction: column; max-width: 480px; margin: 0 auto; }
+
+/* PHOTO FORM */
+#photo-form { display: none; position: fixed; inset: 0; z-index: 150; background: rgba(8,13,26,0.97); flex-direction: column; max-width: 480px; margin: 0 auto; padding: calc(var(--safe-top) + 16px) 18px 20px; overflow-y: auto; }
+
+/* PHASE PILLS */
+.phase-pill { margin: 6px 14px 0; padding: 7px 12px; border-radius: 8px; font-size: 12px; line-height: 1.4; }
+.phase-pill.warm { background: rgba(16,185,129,0.07); color: #6ee7b7; }
+.phase-pill.cool { background: rgba(96,165,250,0.07); color: #93c5fd; }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.fade-up { animation: fadeUp 0.2s ease forwards; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+</style>
+</head>
+<body>
+
+<!-- CONNECT SCREEN -->
+<div id="connect-screen">
+  <div class="connect-icon">💪</div>
+  <div class="connect-title">Kyle Health OS</div>
+  <div class="connect-sub">Connect your GitHub to sync your meals, workouts, flex sessions, and progress photos across every device.</div>
+  <div class="connect-steps">
+    <div class="connect-step">
+      <div class="step-num">1</div>
+      <div class="step-text">Go to <a href="https://github.com/settings/tokens" target="_blank">github.com/settings/tokens</a> → <strong>Generate new token (classic)</strong></div>
+    </div>
+    <div class="connect-step">
+      <div class="step-num">2</div>
+      <div class="step-text">Name it "Health OS", set expiration to <strong>No expiration</strong>, check only the <strong>gist</strong> box</div>
+    </div>
+    <div class="connect-step">
+      <div class="step-num">3</div>
+      <div class="step-text">Click <strong>Generate token</strong>, copy the token starting with <strong>ghp_</strong>, paste it below</div>
+    </div>
+  </div>
+  <input type="password" class="token-input" id="token-input" placeholder="ghp_xxxxxxxxxxxxxxxx"/>
+  <button class="connect-btn" onclick="connectGist()">CONNECT →</button>
+  <div class="connect-error" id="connect-error"></div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" style="display:none">
+  <div id="header">
+    <div class="header-row">
+      <div class="header-left">
+        <div class="eyebrow">KYLE HEALTH OS <span class="sync-dot" id="sync-dot"></span></div>
+        <div class="date" id="header-date"></div>
+      </div>
+      <div class="sober-badge">
+        <div class="num" id="sober-count"></div>
+        <div class="lbl">days sober</div>
+      </div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-item">
+        <div class="prog-lbl" id="meal-prog-lbl">MEALS 0/4</div>
+        <div class="prog-track"><div class="prog-fill meals" id="meal-prog" style="width:0%"></div></div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-lbl" id="wk-prog-lbl">WORKOUT 0/0</div>
+        <div class="prog-track"><div class="prog-fill workout" id="wk-prog" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="nav">
+    <button class="nav-btn active" data-tab="today" onclick="switchTab('today')"><span class="icon">⚡</span>TODAY</button>
+    <button class="nav-btn" data-tab="meals" onclick="switchTab('meals')"><span class="icon">🥗</span>MEALS</button>
+    <button class="nav-btn" data-tab="workout" onclick="switchTab('workout')"><span class="icon">💪</span>LIFT</button>
+    <button class="nav-btn" data-tab="flex" onclick="switchTab('flex')"><span class="icon">🧘</span>FLEX</button>
+    <button class="nav-btn" data-tab="shop" onclick="switchTab('shop')"><span class="icon">🛒</span>SHOP</button>
+    <button class="nav-btn" data-tab="week" onclick="switchTab('week')"><span class="icon">📅</span>WEEK</button>
+    <button class="nav-btn" data-tab="photos" onclick="switchTab('photos')"><span class="icon">📸</span>PHOTOS</button>
+  </div>
+
+  <div id="scroll"></div>
+</div>
+
+<input type="file" id="camera-input" accept="image/*" capture="user" style="display:none"/>
+
+<div id="photo-modal">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:calc(var(--safe-top) + 14px) 18px 14px;flex-shrink:0">
+    <button onclick="closePhotoModal()" style="background:none;border:none;color:var(--muted2);font-size:15px;cursor:pointer;font-family:var(--mono)">x CLOSE</button>
+    <button id="modal-delete-btn" style="background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#ef4444;font-family:var(--mono);font-size:10px;padding:5px 12px;border-radius:8px;cursor:pointer">DELETE</button>
+  </div>
+  <img id="modal-img" style="width:100%;max-height:55vh;object-fit:contain;flex-shrink:0"/>
+  <div style="padding:14px 18px;flex:1;overflow-y:auto">
+    <div id="modal-date" style="font-family:var(--mono);font-size:9px;color:var(--green);letter-spacing:0.12em;margin-bottom:5px"></div>
+    <div id="modal-meta" style="font-family:var(--serif);font-size:20px;margin-bottom:8px"></div>
+    <div id="modal-note" style="font-size:13px;color:var(--muted2);line-height:1.5;white-space:pre-wrap"></div>
+  </div>
+</div>
+
+<div id="photo-form">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-shrink:0">
+    <div style="font-family:var(--serif);font-size:22px">New Progress Photo</div>
+    <button onclick="closePhotoForm()" style="background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;padding:4px">x</button>
+  </div>
+  <img id="pf-preview" style="width:100%;max-height:240px;object-fit:cover;border-radius:10px;margin-bottom:14px;display:none"/>
+  <div class="log-lbl">DATE</div>
+  <input id="pf-date" type="date" class="log-input" style="margin-bottom:12px;color-scheme:dark"/>
+  <div class="log-lbl">WEIGHT (LBS)</div>
+  <input id="pf-weight" type="number" class="log-input" placeholder="e.g. 213" style="margin-bottom:12px"/>
+  <div class="log-lbl">NOTE (OPTIONAL)</div>
+  <textarea id="pf-note" class="log-input" rows="3" placeholder="How are you feeling? Any wins this week?" style="resize:none;margin-bottom:14px"></textarea>
+  <button style="width:100%;padding:14px;background:var(--green);color:#000;border:none;border-radius:12px;font-family:var(--mono);font-size:13px;font-weight:700;cursor:pointer" onclick="savePhoto()">SAVE PHOTO</button>
+  <button style="width:100%;padding:11px;background:none;color:var(--muted);border:1px solid var(--border);border-radius:12px;font-family:var(--mono);font-size:12px;cursor:pointer;margin-top:8px" onclick="closePhotoForm()">Cancel</button>
+</div>
+
+<script>
+// ── CONSTANTS ──────────────────────────────────────────────────────────────────
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const SOBRIETY_START = new Date('2025-10-05T00:00:00');
+const GIST_FILENAME = 'kyle-health-os-data.json';
+
+// ── MEAL PLAN ─────────────────────────────────────────────────────────────────
+const MEALS = {
+  Monday:{theme:'Power Start',totals:{cal:1740,protein:133},meals:{
+    breakfast:{name:'Liver-Healing Egg Bowl',eyebrow:'BREAKFAST',time:'8 min',items:['3 scrambled eggs','1 cup baby spinach wilted','Half avocado sliced','Black coffee','Salsa optional'],macros:{cal:420,protein:28,carbs:12,fat:30},note:'Coffee first, eggs take 4 min'},
+    lunch:{name:'Turkey and Lentil Power Bowl',eyebrow:'LUNCH',time:'5 min (prep ahead)',items:['5 oz ground turkey cooked','Half cup cooked lentils','1 cup arugula','Cherry tomatoes','Olive oil and lemon dressing','Handful walnuts'],macros:{cal:520,protein:42,carbs:28,fat:22},note:'Cook turkey Sunday night for quick grab and go'},
+    snack:{name:'Greek Yogurt and Blueberries',eyebrow:'SNACK',time:'2 min',items:['1 cup plain Greek yogurt full fat','Half cup blueberries','1 tbsp honey optional'],macros:{cal:220,protein:17,carbs:22,fat:6},note:''},
+    dinner:{name:'Garlic Salmon and Broccolini',eyebrow:'DINNER',time:'20 min',items:['6 oz Atlantic salmon','1 bunch broccolini','3 garlic cloves minced','Olive oil lemon black pepper','Half cup quinoa pre-cooked'],macros:{cal:580,protein:46,carbs:32,fat:26},note:'Cook a big batch of quinoa on Sunday'}
+  }},
+  Tuesday:{theme:'Steady and Strong',totals:{cal:1700,protein:126},meals:{
+    breakfast:{name:'Steel-Cut Oats and Eggs',eyebrow:'BREAKFAST',time:'10 min',items:['1 cup steel-cut oats overnight soak','2 hard boiled eggs from Sunday batch','Half cup raspberries','1 tbsp almond butter','Black coffee'],macros:{cal:480,protein:24,carbs:52,fat:18},note:'Boil 6 eggs Sunday - use Mon through Wed'},
+    lunch:{name:'Chicken and Chickpea Salad',eyebrow:'LUNCH',time:'5 min',items:['5 oz grilled chicken breast','Half cup chickpeas rinsed','Mixed greens','Cucumber red onion beets pre-sliced','Olive oil and apple cider vinegar'],macros:{cal:490,protein:44,carbs:30,fat:18},note:''},
+    snack:{name:'Cottage Cheese and Apple',eyebrow:'SNACK',time:'2 min',items:['Three quarter cup cottage cheese low sodium','Half apple sliced','Cinnamon'],macros:{cal:190,protein:18,carbs:20,fat:3},note:''},
+    dinner:{name:'Turkey Stir-Fry with Veggies',eyebrow:'DINNER',time:'20 min',items:['5 oz ground turkey','Broccoli snap peas bell pepper','2 garlic cloves 1 tsp ginger','1 tbsp low-sodium soy sauce','Half cup brown rice pre-cooked','Sesame oil drizzle'],macros:{cal:540,protein:40,carbs:38,fat:20},note:''}
+  }},
+  Wednesday:{theme:'Midweek Reset',totals:{cal:1555,protein:118},meals:{
+    breakfast:{name:'Green Protein Smoothie',eyebrow:'BREAKFAST',time:'5 min',items:['1 scoop vanilla protein powder','1 cup baby spinach','Half frozen banana','Half cup frozen mango','1 cup unsweetened almond milk','1 tbsp chia seeds','Ice'],macros:{cal:360,protein:30,carbs:38,fat:8},note:'Blend while coffee brews - 90 seconds total'},
+    lunch:{name:'Sardine and Avocado Toast',eyebrow:'LUNCH',time:'5 min',items:['1 can sardines in olive oil drained','2 slices whole grain bread','Half avocado mashed','Sliced tomato','Black pepper and lemon','1 cup vegetable soup low sodium'],macros:{cal:510,protein:38,carbs:34,fat:24},note:'Sardines are a top liver food - omega-3 rich'},
+    snack:{name:'Almonds and Green Tea',eyebrow:'SNACK',time:'1 min',items:['1 oz raw almonds about 23','1 cup green tea brewed'],macros:{cal:165,protein:6,carbs:6,fat:14},note:''},
+    dinner:{name:'Baked Cod and Sweet Potato',eyebrow:'DINNER',time:'25 min',items:['6 oz cod fillet','1 medium sweet potato microwave 6 min','1 cup roasted Brussels sprouts','Olive oil garlic lemon paprika','Side salad with olive oil'],macros:{cal:520,protein:44,carbs:40,fat:14},note:''}
+  }},
+  Thursday:{theme:'Fuel and Focus',totals:{cal:1690,protein:114},meals:{
+    breakfast:{name:'Egg and Veggie Scramble Wrap',eyebrow:'BREAKFAST',time:'10 min',items:['3 eggs scrambled','1 whole wheat tortilla low sodium','Spinach mushrooms bell pepper pre-chopped','Salsa','Black coffee'],macros:{cal:430,protein:26,carbs:34,fat:18},note:'Pre-chop veggies Sunday for the whole week'},
+    lunch:{name:'Lentil Soup and Sourdough',eyebrow:'LUNCH',time:'5 min',items:['1.5 cups lentil soup from Sunday batch','1 slice sourdough bread','Mixed greens with olive oil'],macros:{cal:450,protein:24,carbs:58,fat:12},note:'Sunday lentil soup makes 6 servings'},
+    snack:{name:'Greek Yogurt and Walnuts',eyebrow:'SNACK',time:'2 min',items:['Three quarter cup plain Greek yogurt','1 oz walnuts','Drizzle of honey'],macros:{cal:230,protein:16,carbs:14,fat:14},note:''},
+    dinner:{name:'Chicken Thighs with Beets and Kale',eyebrow:'DINNER',time:'30 min',items:['2 chicken thighs skin removed','1 cup roasted beets from Sunday batch','2 cups kale sauteed with garlic and olive oil','Half cup quinoa'],macros:{cal:580,protein:48,carbs:34,fat:22},note:'Beets support bile flow - roast a full tray Sunday'}
+  }},
+  Friday:{theme:'Finish Strong',totals:{cal:1570,protein:130},meals:{
+    breakfast:{name:'Cottage Cheese Pancakes',eyebrow:'BREAKFAST',time:'12 min',items:['Half cup cottage cheese','2 eggs','Quarter cup oats blended fine','Cinnamon and vanilla','Blueberries and small drizzle maple syrup','Black coffee'],macros:{cal:390,protein:30,carbs:32,fat:12},note:'Blend all ingredients and pour like regular pancakes'},
+    lunch:{name:'Tuna and White Bean Bowl',eyebrow:'LUNCH',time:'5 min',items:['1 can albacore tuna in water drained','Half cup white beans rinsed','Cherry tomatoes arugula red onion','Olive oil and lemon','Capers optional'],macros:{cal:430,protein:44,carbs:28,fat:14},note:''},
+    snack:{name:'Apple and Almond Butter',eyebrow:'SNACK',time:'2 min',items:['1 medium apple','2 tbsp natural almond butter'],macros:{cal:230,protein:6,carbs:34,fat:10},note:''},
+    dinner:{name:'Sheet Pan Chicken and Veggies',eyebrow:'DINNER',time:'30 min',items:['6 oz chicken breast','Broccoli zucchini red onion cherry tomatoes','Olive oil garlic Italian seasoning','Half cup cooked brown rice','Lemon wedge'],macros:{cal:520,protein:50,carbs:36,fat:16},note:'425F everything on one pan for 25 min - minimal cleanup'}
+  }},
+  Saturday:{theme:'Family Day Fuel',totals:{cal:1770,protein:146},meals:{
+    breakfast:{name:'Weekend Egg Muffins for the Family',eyebrow:'BREAKFAST',time:'30 min',items:['6 eggs whisked','Spinach mushrooms bell pepper onion','Half cup part-skim mozzarella','Salt-free seasoning','12 muffins total - eat 3 save rest for weekdays'],macros:{cal:380,protein:32,carbs:8,fat:22},note:'Leftover muffins work as fast weekday breakfasts'},
+    lunch:{name:'Big Family Taco Bowl',eyebrow:'LUNCH',time:'20 min',items:['5 oz seasoned ground turkey','Half cup black beans','Brown rice base','Half avocado guacamole','Pico de gallo no salt added','Shredded cabbage and lime'],macros:{cal:580,protein:42,carbs:52,fat:20},note:'Kids eat theirs in tortillas - yours is a bowl'},
+    snack:{name:'Protein Shake',eyebrow:'SNACK',time:'2 min',items:['1 scoop protein powder','1 cup almond milk','1 tbsp peanut butter','Ice blended'],macros:{cal:250,protein:28,carbs:10,fat:10},note:''},
+    dinner:{name:'Grilled Salmon and Family Salad',eyebrow:'DINNER',time:'20 min',items:['6 oz salmon grill or cast iron','Big green salad romaine cucumber beets chickpeas','Olive oil and balsamic dressing','1 whole grain dinner roll','Sparkling water with lemon'],macros:{cal:560,protein:44,carbs:34,fat:24},note:''}
+  }},
+  Sunday:{theme:'Prep Day - Set the Week',totals:{cal:1640,protein:126},meals:{
+    breakfast:{name:'Smoked Salmon and Eggs',eyebrow:'BREAKFAST',time:'10 min',items:['3 eggs any style','2 oz smoked salmon low sodium','Half avocado','Sliced tomato and capers','1 slice whole grain toast','Black coffee or green tea'],macros:{cal:460,protein:34,carbs:20,fat:26},note:'Sundays are for a slightly slower morning'},
+    lunch:{name:'Big Batch Lentil Soup (6 servings)',eyebrow:'LUNCH + BATCH COOK',time:'35 min',items:['2 cups dry lentils','4 cups low-sodium broth','Diced carrots celery onion garlic','Canned tomatoes no salt added','Cumin turmeric black pepper lemon juice','Eat 1.5 cups today - fridge or freeze the rest'],macros:{cal:400,protein:24,carbs:56,fat:6},note:'Turmeric is a key liver anti-inflammatory'},
+    snack:{name:'Cottage Cheese and Berries',eyebrow:'SNACK',time:'2 min',items:['Three quarter cup cottage cheese','Half cup mixed berries','Sprinkle of hemp seeds'],macros:{cal:200,protein:18,carbs:18,fat:5},note:''},
+    dinner:{name:'Sunday Baked Chicken (batch cook)',eyebrow:'DINNER + BATCH COOK',time:'35 min',items:['8 chicken thighs skin removed - cook all','Roasted broccoli and beets full tray','Half cup quinoa make a full pot','Garlic lemon olive oil rosemary','Eat 2 thighs tonight - refrigerate rest for week'],macros:{cal:580,protein:50,carbs:32,fat:22},note:'Sunday batch means fast lunches and dinners all week'}
+  }}
+};
+
+// ── WORKOUT PLAN ──────────────────────────────────────────────────────────────
+const WORKOUTS = {
+  Monday:{type:'Upper Body Strength',location:'Crunch Fitness',duration:'45 min',intensity:'Moderate',warmup:'5 min treadmill or elliptical',cooldown:'5 min walk and stretch',tip:'Log your weights today. Progressive overload over weeks is the entire game.',exercises:[
+    {name:'Cable Row',sets:3,reps:'12',rest:'60s',note:'Mid-back focus, squeeze at peak'},
+    {name:'Chest Press Machine',sets:3,reps:'12',rest:'60s',note:'Controlled - no bouncing'},
+    {name:'Lat Pulldown',sets:3,reps:'12',rest:'60s',note:'Pull to chest, lean back slightly'},
+    {name:'Dumbbell Shoulder Press seated',sets:3,reps:'10',rest:'60s',note:'Start 20-25 lbs'},
+    {name:'Tricep Pushdown cable',sets:3,reps:'12',rest:'45s',note:''},
+    {name:'Dumbbell Bicep Curls',sets:3,reps:'12',rest:'45s',note:''},
+    {name:'Plank Hold',sets:3,reps:'30 sec',rest:'45s',note:'Breathe normally, do not hold breath'}
+  ]},
+  Tuesday:{type:'Active Recovery Walk',location:'Neighborhood or Park',duration:'30-45 min',intensity:'Easy',warmup:'',cooldown:'5 min stretching',tip:'Walking is one of the best exercises for liver health. Never skip this.',exercises:[
+    {name:'Brisk Walk',sets:1,reps:'30-45 min continuous',rest:'',note:'Aim for 3.5-4 mph'},
+    {name:'Hip flexor stretch',sets:1,reps:'60 sec each side',rest:'',note:'After walk'},
+    {name:'Hamstring stretch',sets:1,reps:'60 sec each side',rest:'',note:''},
+    {name:'Calf stretch',sets:1,reps:'60 sec each side',rest:'',note:''}
+  ]},
+  Wednesday:{type:'Lower Body and Core',location:'Crunch Fitness',duration:'45 min',intensity:'Moderate',warmup:'5 min bike or elliptical',cooldown:'5 min walk and stretch',tip:'Lower body muscle is your biggest metabolic engine. This session burns fat for 48 hours.',exercises:[
+    {name:'Leg Press Machine',sets:3,reps:'12',rest:'60s',note:'Safer than barbell squat for now'},
+    {name:'Romanian Deadlift dumbbells',sets:3,reps:'10',rest:'60s',note:'Start 25-30 lbs, hinge at hips'},
+    {name:'Seated Leg Curl Machine',sets:3,reps:'12',rest:'60s',note:''},
+    {name:'Leg Extension Machine',sets:3,reps:'12',rest:'60s',note:''},
+    {name:'Standing Calf Raises',sets:3,reps:'15',rest:'45s',note:'Machine or dumbbell'},
+    {name:'Cable Woodchops core rotation',sets:3,reps:'12 each side',rest:'45s',note:''},
+    {name:'Dead Bug floor',sets:3,reps:'8 each side',rest:'45s',note:'Slow and controlled'}
+  ]},
+  Thursday:{type:'Full Rest Day',location:'Home',duration:'Recovery',intensity:'Rest',warmup:'',cooldown:'',tip:'Rest days are when muscles grow. Sleep 7 or more hours tonight.',exercises:[
+    {name:'Complete Rest',sets:0,reps:'',rest:'',note:'Your body is rebuilding today'},
+    {name:'Optional: 10 min walk with kids',sets:0,reps:'',rest:'',note:''}
+  ]},
+  Friday:{type:'Full Body Circuit',location:'Crunch Fitness',duration:'40 min',intensity:'Moderate-High',warmup:'5 min treadmill',cooldown:'5 min stretch',tip:'Friday is your weekly celebration of showing up 4 days straight.',exercises:[
+    {name:'Goblet Squat dumbbell',sets:3,reps:'12',rest:'45s',note:'Hold 25-35 lb at chest'},
+    {name:'Dumbbell Row single arm',sets:3,reps:'12 each',rest:'45s',note:'Brace on bench'},
+    {name:'Push-Up or incline push-up',sets:3,reps:'10-15',rest:'45s',note:'Full body tension'},
+    {name:'Step-Ups bench or box',sets:3,reps:'10 each leg',rest:'45s',note:'Hold dumbbells'},
+    {name:'Face Pulls cable',sets:3,reps:'15',rest:'45s',note:'Shoulder health - do not skip'},
+    {name:'Farmers Carry',sets:3,reps:'40 ft walk',rest:'60s',note:'2 heavy dumbbells walk down and back'}
+  ]},
+  Saturday:{type:'Cardio Your Choice',location:'Crunch or Outdoors',duration:'30-45 min',intensity:'Moderate',warmup:'',cooldown:'5 min easy pace',tip:'Keep it enjoyable. This is movement for your liver, your mood, your kids.',exercises:[
+    {name:'Pick ONE:',sets:0,reps:'',rest:'',note:''},
+    {name:'Elliptical',sets:0,reps:'30-40 min steady',rest:'',note:'RPE 5-6 out of 10'},
+    {name:'Stationary Bike',sets:0,reps:'30-40 min',rest:'',note:'Great for liver - low impact'},
+    {name:'Outdoor Bike Ride',sets:0,reps:'30-45 min',rest:'',note:'With the kids if possible'},
+    {name:'Swimming',sets:0,reps:'30 min',rest:'',note:'Best full-body low impact'}
+  ]},
+  Sunday:{type:'Rest and Meal Prep',location:'Home',duration:'Recovery',intensity:'Rest',warmup:'',cooldown:'',tip:'Sunday prep is the foundation of your whole week. 90 min now saves 20 min every weekday.',exercises:[
+    {name:'No structured exercise',sets:0,reps:'',rest:'',note:'Full recovery'},
+    {name:'Meal Prep Session - see Meals tab',sets:0,reps:'60-90 min',rest:'',note:'Chicken quinoa lentil soup beets eggs'},
+    {name:'Optional: family walk or backyard',sets:0,reps:'',rest:'',note:''}
+  ]}
+};
+
+// ── FLEX PROGRAM ──────────────────────────────────────────────────────────────
+const FLEX = [
+  {key:'yoga',icon:'🧘',title:'Beginner Yoga Flow',duration:'10-15 min',color:'#a78bfa',
+   desc:'Gentle flow for athletes new to yoga. Builds body awareness, breath control, and the flexibility your golf swing demands.',
+   routines:[
+    {name:'Cat-Cow Breath',dur:'90 sec',inst:'On hands and knees, wrists under shoulders. Inhale, drop belly, lift head and tailbone. Exhale, round spine to ceiling, tuck chin. Move slowly with breath. This wakes up the entire spine.'},
+    {name:'Downward Dog',dur:'60 sec',inst:'From hands and knees, tuck toes and push hips up and back into an inverted V. Pedal heels alternately. Keep arms straight, push the floor away.'},
+    {name:'Low Lunge each side',dur:'60 sec each',inst:'Step right foot forward between hands, lower left knee to ground. Sink hips forward and down. Feel the deep stretch in the left hip flexor. This opens the hip rotation needed for your backswing.'},
+    {name:'Twisted Lunge each side',dur:'45 sec each',inst:'From low lunge, place left hand on ground and twist right arm to ceiling. Hold and breathe. Rotational flexibility is everything in golf.'},
+    {name:'Seated Forward Fold',dur:'90 sec',inst:'Sit with legs straight out. Hinge from hips and reach toward feet. Do not force it. Let gravity work. Breathe into the back of your legs. Hamstring flexibility impacts your follow-through.'},
+    {name:'Supine Twist each side',dur:'60 sec each',inst:'Lie on back, hug right knee to chest, guide it across to the left while extending right arm out. Look right. This is the single best spinal rotation stretch for golfers.'},
+    {name:'Child Pose',dur:'60 sec',inst:'Kneel and sit hips back toward heels, arms extended forward. Breathe deeply into your lower back. This is your reset pose - always end here.'}
+  ]},
+  {key:'mobility',icon:'⛳',title:'Golf Mobility - Hip and Shoulder',duration:'10-12 min',color:'#10b981',
+   desc:'Targeted mobility work for your swing. These moves directly increase backswing range and follow-through. Do before or after a round.',
+   routines:[
+    {name:'Hip 90/90 Stretch',dur:'90 sec each side',inst:'Sit on floor with front leg at 90 degrees and back leg at 90 degrees behind you. Sit tall, hinge forward over the front shin. Opens both internal and external hip rotation - the most important flexibility for a golfer.'},
+    {name:'Standing Hip Circles',dur:'60 sec each direction',inst:'Stand on one foot, lift opposite knee, make large slow circles with the knee. 10 circles each direction. Hold a wall if needed. Warms up the hip socket.'},
+    {name:'Thoracic Rotation seated',dur:'90 sec each side',inst:'Sit cross-legged or in a chair, arms crossed over chest. Rotate your upper back as far as you can each way. The thoracic spine is where golf rotation comes from - not the lower back.'},
+    {name:'Thread the Needle',dur:'60 sec each side',inst:'On hands and knees, slide right arm under your body to the left, letting the right shoulder and ear rest on the ground. Opens thoracic spine and shoulder - critical for your backswing.'},
+    {name:'Doorway Chest Stretch',dur:'60 sec',inst:'Place both forearms on a door frame at 90 degrees, step through gently. Tight chest means restricted shoulder turn. Do this daily.'},
+    {name:'Cross-Body Shoulder Stretch',dur:'45 sec each side',inst:'Pull one arm across your chest with the opposite hand, hold at elbow. Keep shoulder down. Stretches posterior shoulder capsule - important for preventing the common golfer shoulder injury.'},
+    {name:'Wrist Circles and Flexion',dur:'60 sec',inst:'Make slow large circles with both wrists, then press palms flat on the ground fingers pointing back. Golfer wrists take enormous stress - keep them mobile.'}
+  ]},
+  {key:'breathing',icon:'🌬️',title:'Meditation and Breathing',duration:'5-10 min',color:'#60a5fa',
+   desc:'Breath control is the most underrated golf skill. Tour pros use these techniques to stay calm under pressure. Also powerfully supports liver healing by reducing cortisol.',
+   routines:[
+    {name:'Box Breathing 4-4-4-4',dur:'3-5 min',inst:'Inhale for 4 counts. Hold for 4 counts. Exhale for 4 counts. Hold empty for 4 counts. Repeat. Used by Navy SEALs and Tour pros to activate the parasympathetic nervous system. 3 minutes changes your entire state.'},
+    {name:'4-7-8 Breathing',dur:'2-3 min',inst:'Inhale through nose for 4 counts. Hold for 7 counts. Exhale through mouth for 8 counts. Powerful for pre-shot routine and for falling asleep. Do 4 cycles.'},
+    {name:'Body Scan Meditation',dur:'5 min',inst:'Lie on back, eyes closed. Starting at top of head, slowly move attention down through your body. At each area, consciously release tension. This builds the body awareness that makes your golf swing repeatable.'},
+    {name:'Pre-Round Visualization',dur:'3-5 min',inst:'Sit quietly, eyes closed. Visualize your ideal golf swing in slow motion - setup, backswing rotation, transition, impact, follow-through. Feel it in your body. Mental rehearsal activates the same neural pathways as physical practice.'}
+  ]},
+  {key:'balance',icon:'⚖️',title:'Balance and Core for Golf',duration:'10-12 min',color:'#f59e0b',
+   desc:'Balance and rotational core strength separate consistent ball-strikers from everyone else. These moves build the stable base your swing rotates around.',
+   routines:[
+    {name:'Single Leg Balance',dur:'30 sec each side x3',inst:'Stand on one foot, slight bend in knee. Hold 30 seconds. Progress by closing your eyes. Balance starts in the feet and ankles. Every great golfer has exceptional single-leg stability.'},
+    {name:'Golf Posture Hold',dur:'60 sec',inst:'Take your golf setup position - hip hinge, slight knee bend, spine tilted forward, arms hanging. Hold for 60 seconds while breathing. Builds the specific postural endurance your back needs through 18 holes.'},
+    {name:'Rotational Core Hold',dur:'12 reps each side',inst:'Hold hands together at chest, arms extended forward. Rotate torso slowly side to side with full control, pausing at each end. Trains the anti-rotation core stability every golfer needs for consistent impact.'},
+    {name:'Dead Bug',dur:'8 each side',inst:'Lie on back, arms pointing to ceiling, knees bent at 90 degrees in the air. Slowly lower opposite arm and leg toward floor while keeping low back pressed down. Return. The safest and most effective core exercise for athletes with any back history.'},
+    {name:'Glute Bridge with Hold',dur:'10 reps 3 sec hold',inst:'Lie on back, feet flat on floor hip-width apart. Drive hips to ceiling, squeeze glutes hard at the top. Hold 3 seconds. Weak glutes cause early extension at impact - the most common power leak in amateur golfers.'},
+    {name:'Side Plank',dur:'20-30 sec each side',inst:'Lie on side, prop up on forearm, feet stacked. Lift hips so body is a straight line. Hold. The lateral core is your swing engine room - it controls the separation between upper and lower body.'}
+  ]}
+];
+
+// ── SHOPPING LIST ─────────────────────────────────────────────────────────────
+const SHOPPING = {
+  '🥬 PRODUCE':['Baby spinach large bag','Arugula','Mixed greens','Kale','Romaine lettuce','Broccoli 2 heads or bag of florets','Broccolini','Brussels sprouts bag','Zucchini 2','Bell peppers 3 mixed colors','Cherry tomatoes 2 pints','Cucumber 2','Red onion 2','Yellow onion 1','Mushrooms 1 container','Beets fresh or vacuum packed pre-cooked','Sweet potatoes 3','Avocados 4-5','Lemons 6','Limes 2','Apples 4','Bananas 1 bunch','Blueberries 2 pints','Raspberries 1 pint','Frozen mixed berries bag','Frozen mango bag','Garlic 1 head','Fresh ginger small knob','Snap peas','Carrots bag','Celery bunch'],
+  '🥩 PROTEIN':['Atlantic salmon fillets 4-6 at 6 oz each','Cod fillets 2-3','Albacore tuna in water 4 cans','Sardines in olive oil 4 cans','Smoked salmon low sodium 4 oz pack','Ground turkey 93/7 lean 2 lbs','Chicken breasts boneless skinless 4-6','Chicken thighs skinless 8-10 for batch cook','Eggs 2 dozen','Cottage cheese low sodium 32 oz','Plain Greek yogurt full fat 32 oz','Protein powder vanilla whey or plant-based','Part-skim mozzarella shredded small bag'],
+  '🥫 PANTRY':['Steel-cut oats large canister','Quinoa bag','Brown rice bag','Dry lentils green or brown 2 lb bag','Chickpeas no salt added 3 cans','White beans 2 cans','Black beans 2 cans','Diced tomatoes no salt added 2 cans','Low-sodium broth 32 oz x2','Whole grain bread loaf','Whole wheat tortillas low sodium','Sourdough bread loaf','Whole grain dinner rolls','Extra virgin olive oil','Sesame oil small bottle','Natural almond butter','Natural peanut butter','Walnuts bag','Raw almonds bag','Hemp seeds','Chia seeds','Low-sodium soy sauce','Apple cider vinegar','Balsamic vinegar','Salsa low sodium jar','Capers small jar','Honey','Maple syrup small bottle','Cinnamon','Cumin','Turmeric','Paprika','Italian seasoning','Salt-free seasoning blend Mrs Dash or similar'],
+  '🥛 DAIRY AND DRINKS':['Unsweetened almond milk half gallon x2','Green tea bags box','Coffee your preference','Sparkling water unsweetened case','Water aim for 80-100 oz daily'],
+  '💊 SUPPLEMENTS':['Vitamin D3 2000 IU - provider recommended keep taking']
+};
+
+const IC = {'Rest':'#6b7280','Easy':'#10b981','Moderate':'#f59e0b','Moderate-High':'#ef4444','High':'#dc2626'};
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let ghToken = '', gistId = '';
+let currentTab = 'today';
+let selectedDay = DAYS[new Date().getDay()];
+let expandedMeal = null;
+let modalPhotoId = null;
+let pendingPhotoUrl = null;
+let syncTimer = null;
+
+let D = {
+  checkedMeals: {},
+  checkedEx: {},
+  checkedShop: {},
+  mealLog: {},
+  workoutLog: {},
+  flexLog: {},
+  photos: []
+};
+
+// ── GIST SYNC ─────────────────────────────────────────────────────────────────
+async function gistFetch(method, path, body) {
+  const res = await fetch('https://api.github.com' + path, {
+    method, headers: {
+      'Authorization': 'token ' + ghToken,
+      'Accept': 'application/vnd.github.v3+json',
+      'Content-Type': 'application/json'
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (!res.ok) throw new Error(res.status);
+  return res.json();
+}
+
+async function connectGist() {
+  const token = document.getElementById('token-input').value.trim();
+  const err = document.getElementById('connect-error');
+  if (!token.startsWith('ghp_') && !token.startsWith('github_pat_')) {
+    err.textContent = 'Token should start with ghp_ - please check and try again.';
+    return;
+  }
+  err.textContent = '';
+  ghToken = token;
+  setSyncDot('syncing');
+  try {
+    const gists = await gistFetch('GET', '/gists');
+    const existing = gists.find(g => g.files && g.files[GIST_FILENAME]);
+    if (existing) {
+      gistId = existing.id;
+      const full = await gistFetch('GET', '/gists/' + gistId);
+      const raw = full.files[GIST_FILENAME].content;
+      D = Object.assign(D, JSON.parse(raw));
+    } else {
+      const created = await gistFetch('POST', '/gists', {
+        description: 'Kyle Health OS Data',
+        public: false,
+        files: { [GIST_FILENAME]: { content: JSON.stringify(D) } }
+      });
+      gistId = created.id;
+    }
+    localStorage.setItem('ghToken', ghToken);
+    localStorage.setItem('gistId', gistId);
+    setSyncDot('ok');
+    showApp();
+  } catch(e) {
+    setSyncDot('error');
+    err.textContent = 'Could not connect. Check your token has gist access.';
+    ghToken = '';
+  }
+}
+
+function scheduleSync() {
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(pushData, 1500);
+}
+
+async function pushData() {
+  if (!ghToken || !gistId) return;
+  setSyncDot('syncing');
+  try {
+    await gistFetch('PATCH', '/gists/' + gistId, {
+      files: { [GIST_FILENAME]: { content: JSON.stringify(D) } }
+    });
+    setSyncDot('ok');
+  } catch(e) {
+    setSyncDot('error');
+  }
+}
+
+function setSyncDot(state) {
+  const d = document.getElementById('sync-dot');
+  if (!d) return;
+  d.className = 'sync-dot' + (state === 'ok' ? '' : ' ' + state);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+function showApp() {
+  document.getElementById('connect-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  updateHeader();
+  render();
+}
+
+window.addEventListener('load', () => {
+  const saved = localStorage.getItem('ghToken');
+  const savedGist = localStorage.getItem('gistId');
+  if (saved && savedGist) {
+    ghToken = saved; gistId = savedGist;
+    setSyncDot('syncing');
+    gistFetch('GET', '/gists/' + gistId).then(full => {
+      const raw = full.files[GIST_FILENAME] && full.files[GIST_FILENAME].content;
+      if (raw) D = Object.assign(D, JSON.parse(raw));
+      setSyncDot('ok');
+      showApp();
+    }).catch(() => { setSyncDot('error'); showApp(); });
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+});
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function todayName() { return DAYS[new Date().getDay()]; }
+function daysSober() { return Math.floor((new Date() - SOBRIETY_START) / 86400000); }
+function fmt(d) { return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}); }
+
+function updateHeader() {
+  const el = document.getElementById('header-date');
+  const sc = document.getElementById('sober-count');
+  if (el) el.textContent = fmt(new Date());
+  if (sc) sc.textContent = daysSober();
+  const today = todayName();
+  const mkeys = Object.keys(MEALS[today].meals);
+  const mc = mkeys.filter(k => D.checkedMeals[today+'-'+k]).length;
+  const mt = mkeys.length;
+  const wex = WORKOUTS[today].exercises;
+  const wc = wex.filter((_,i) => D.checkedEx[today+'-'+i]).length;
+  const wt = wex.length;
+  const ml = document.getElementById('meal-prog-lbl');
+  const mp = document.getElementById('meal-prog');
+  const wl = document.getElementById('wk-prog-lbl');
+  const wp = document.getElementById('wk-prog');
+  if (ml) ml.textContent = 'MEALS ' + mc + '/' + mt;
+  if (mp) mp.style.width = (mc/mt*100) + '%';
+  if (wl) wl.textContent = 'WORKOUT ' + wc + '/' + wt;
+  if (wp) wp.style.width = (wt > 0 ? wc/wt*100 : 0) + '%';
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function render() {
+  updateHeader();
+  const scroll = document.getElementById('scroll');
+  let html = '';
+  if (currentTab === 'today') html = renderToday();
+  else if (currentTab === 'meals') html = renderMeals();
+  else if (currentTab === 'workout') html = renderWorkout();
+  else if (currentTab === 'flex') html = renderFlex();
+  else if (currentTab === 'shop') html = renderShop();
+  else if (currentTab === 'week') html = renderWeek();
+  else if (currentTab === 'photos') html = renderPhotos();
+  scroll.innerHTML = '<div class="fade-up">' + html + '</div>';
+  scroll.scrollTop = 0;
+}
+
+// ── TODAY ─────────────────────────────────────────────────────────────────────
+function renderToday() {
+  const today = todayName();
+  const m = MEALS[today];
+  const w = WORKOUTS[today];
+  const ic = IC[w.intensity] || '#9ca3af';
+
+  const stats = [
+    {l:'Bilirubin',v:'4.6',s:'High',c:'var(--red)'},
+    {l:'Albumin',v:'3.1',s:'Low',c:'var(--amber)'},
+    {l:'AST',v:'50',s:'Limit',c:'var(--amber)'},
+    {l:'Glucose',v:'111',s:'Watch',c:'var(--amber)'},
+    {l:'Vit D',v:'19',s:'Low',c:'var(--red)'},
+    {l:'K+',v:'3.9',s:'OK',c:'var(--green)'}
+  ].map(s => `<div class="stat-cell"><div class="stat-val" style="color:${s.c}">${s.v}</div><div class="stat-lbl">${s.l}</div><div class="stat-status" style="color:${s.c}">${s.s}</div></div>`).join('');
+
+  const mealRows = Object.entries(m.meals).map(([k, meal]) => {
+    const ck = today+'-'+k;
+    const done = D.checkedMeals[ck];
+    const logged = D.mealLog[ck] || '';
+    return `<div style="border-bottom:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer" data-action="toggleMeal" data-meal="${k}">
+        <div class="circle${done?' done':''}" data-action="meal" data-key="${ck}" style="flex-shrink:0">${done?'v':''}</div>
+        <div style="flex:1;pointer-events:none">
+          <div style="font-size:9px;font-family:var(--mono);color:var(--amber);letter-spacing:0.1em">${meal.eyebrow}</div>
+          <div style="font-size:13px;font-weight:500${done?';color:var(--muted);text-decoration:line-through':''}">${meal.name}</div>
+          ${logged?'<div style="font-family:var(--mono);font-size:8px;color:var(--green);margin-top:1px">LOGGED</div>':''}
+        </div>
+        <div style="font-family:var(--serif);font-size:16px;color:var(--green);pointer-events:none">${meal.macros.protein}g</div>
+      </div>
+      <div class="meal-body" id="mb-${k}">
+        ${meal.items.map(i => `<div class="ingredient"><span class="dot-g">.</span>${i}</div>`).join('')}
+        <div class="macro-row">${[{l:'Protein',v:meal.macros.protein+'g',c:'var(--green)'},{l:'Carbs',v:meal.macros.carbs+'g',c:'var(--amber)'},{l:'Fat',v:meal.macros.fat+'g',c:'var(--blue)'},{l:'Cal',v:meal.macros.cal,c:'var(--muted2)'}].map(x=>`<div class="macro-chip"><div class="macro-val" style="color:${x.c}">${x.v}</div><div class="macro-lbl">${x.l}</div></div>`).join('')}</div>
+        ${meal.note?`<div style="margin-top:8px;padding:6px 10px;background:rgba(245,158,11,0.08);border-radius:7px;font-size:11px;color:#fbbf24">Tip: ${meal.note}</div>`:''}
+      </div>
+      <div class="meal-log">
+        <div class="log-lbl">WHAT I ACTUALLY ATE</div>
+        <textarea class="log-input" rows="2" placeholder="e.g. OWYN shake 32g protein..." data-log-key="${ck}" onblur="logMeal(this)">${logged}</textarea>
+      </div>
+    </div>`;
+  }).join('');
+
+  const exRows = w.exercises.slice(0,3).map((ex,i) => {
+    const ck = today+'-'+i;
+    const done = D.checkedEx[ck];
+    return `<div class="check-row" data-action="ex" data-key="${ck}" data-idx="${i}">
+      <div class="circle${done?' amber-done':' num'}" data-ex-key="${ck}">${done?'v':i+1}</div>
+      <div class="check-main" style="pointer-events:none">
+        <div class="check-title${done?' done':''}" data-ex-key="${ck}">${ex.name}</div>
+        ${ex.sets>1?`<div class="check-detail">${ex.sets}x${ex.reps}${ex.rest?' rest '+ex.rest:''}</div>`:''}
+      </div>
+    </div>`;
+  }).join('') + (w.exercises.length>3?`<div style="padding:7px 14px;font-family:var(--mono);font-size:9px;color:var(--muted)">+ ${w.exercises.length-3} more in Workout tab</div>`:'');
+
+  return `
+    <div class="stats-grid">${stats}</div>
+    <div class="sec-head"><div class="sec-line"></div><div class="sec-text">TODAY - ${today.toUpperCase()}</div><div class="sec-line"></div></div>
+    <div class="theme-banner">
+      <div style="font-family:var(--mono);font-size:8px;color:var(--amber);letter-spacing:0.12em">TODAY S THEME</div>
+      <div style="font-family:var(--serif);font-size:20px;margin-top:2px">${m.theme}</div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--muted2);margin-top:3px">${m.totals.cal} kcal - ${m.totals.protein}g protein</div>
+    </div>
+    <div class="sec-head"><div class="sec-line"></div><div class="sec-text">MEALS</div><div class="sec-line"></div></div>
+    <div class="card" style="margin:0 14px">${mealRows}</div>
+    <div class="sec-head"><div class="sec-line"></div><div class="sec-text">WORKOUT</div><div class="sec-line"></div></div>
+    <div class="wk-banner">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div><div style="font-family:var(--serif);font-size:16px">${w.type}</div><div style="font-family:var(--mono);font-size:9px;color:var(--muted2);margin-top:2px">${w.duration} - ${w.location}</div></div>
+        <div class="intensity-badge" style="color:${ic};border:1px solid ${ic}40">${w.intensity}</div>
+      </div>
+      ${w.tip?`<div class="wk-tip">"${w.tip}"</div>`:''}
+    </div>
+    <div class="card" style="margin:6px 14px 0">${exRows}</div>
+    <div style="height:12px"></div>`;
+}
+
+// ── MEALS TAB ────────────────────────────────────────────────────────────────
+function renderMeals() {
+  const m = MEALS[selectedDay];
+  const pills = DAYS.map(d => `<div class="day-pill${d===selectedDay?' ag':(d===todayName()?' today-mark':'')}" data-action="dayM" data-day="${d}">${d.slice(0,3)}</div>`).join('');
+
+  const cards = Object.entries(m.meals).map(([k, meal]) => {
+    const lk = selectedDay+'-'+k;
+    const logged = D.mealLog[lk] || '';
+    const items = meal.items.map(i => `<div class="ingredient"><span class="dot-g">.</span>${i}</div>`).join('');
+    const chips = [{l:'Protein',v:meal.macros.protein+'g',c:'var(--green)'},{l:'Carbs',v:meal.macros.carbs+'g',c:'var(--amber)'},{l:'Fat',v:meal.macros.fat+'g',c:'var(--blue)'},{l:'Cal',v:meal.macros.cal,c:'var(--muted2)'}].map(x=>`<div class="macro-chip"><div class="macro-val" style="color:${x.c}">${x.v}</div><div class="macro-lbl">${x.l}</div></div>`).join('');
+    return `<div class="meal-wrap">
+      <div class="meal-header" data-action="toggleMeal" data-meal="${k}">
+        <div style="flex:1">
+          <div style="font-family:var(--mono);font-size:8px;color:var(--amber);letter-spacing:0.1em">${meal.eyebrow} - ${meal.time}</div>
+          <div style="font-family:var(--serif);font-size:16px;margin-top:1px">${meal.name}</div>
+          ${logged?'<div style="font-family:var(--mono);font-size:8px;color:var(--green);margin-top:1px">LOGGED</div>':''}
+        </div>
+        <div style="text-align:right;flex-shrink:0;margin-left:8px">
+          <div style="font-family:var(--serif);font-size:17px;color:var(--green)">${meal.macros.protein}g</div>
+          <div style="font-family:var(--mono);font-size:8px;color:var(--muted)">${meal.macros.cal} kcal</div>
+          <div class="meal-arrow" id="ma-${k}" style="font-size:10px;color:var(--muted)">v</div>
+        </div>
+      </div>
+      <div class="meal-body" id="mb-${k}">
+        <div style="font-family:var(--mono);font-size:8px;color:var(--muted);letter-spacing:0.1em;margin-bottom:6px">PLANNED INGREDIENTS</div>
+        ${items}
+        <div class="macro-row">${chips}</div>
+        ${meal.note?`<div style="margin-top:8px;padding:6px 10px;background:rgba(245,158,11,0.08);border-radius:7px;font-size:11px;color:#fbbf24">Tip: ${meal.note}</div>`:''}
+      </div>
+      <div class="meal-log">
+        <div class="log-lbl">WHAT I ACTUALLY ATE</div>
+        <textarea class="log-input" rows="2" placeholder="Type what you actually had..." data-log-key="${lk}" onblur="logMeal(this)">${logged}</textarea>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `<div class="day-pills">${pills}</div>
+    <div style="padding:12px 14px 0">
+      <div style="font-family:var(--serif);font-size:20px">${selectedDay}</div>
+      <div style="font-size:12px;color:var(--green);margin-top:1px">${m.theme}</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:2px">${m.totals.cal} kcal - ${m.totals.protein}g protein</div>
+    </div>
+    ${cards}
+    <div style="height:12px"></div>`;
+}
+
+// ── WORKOUT TAB ───────────────────────────────────────────────────────────────
+function renderWorkout() {
+  const w = WORKOUTS[selectedDay];
+  const ic = IC[w.intensity] || '#9ca3af';
+  const pills = DAYS.map(d => `<div class="day-pill${d===selectedDay?' aa':(d===todayName()?' today-mark':'')}" data-action="dayW" data-day="${d}">${d.slice(0,3)}</div>`).join('');
+
+  const exRows = w.exercises.map((ex,i) => {
+    const ck = selectedDay+'-'+i;
+    const done = D.checkedEx[ck];
+    const has = ex.sets > 0;
+    return `<div class="check-row"${has?` data-action="ex" data-key="${ck}" data-idx="${i}"`:''}  style="${!has?'cursor:default;opacity:0.6':''}">
+      <div class="circle${done?' amber-done':(has?' num':'')}"${has?` data-ex-key="${ck}"`:''}>${done?'v':(has?i+1:'--')}</div>
+      <div class="check-main" style="pointer-events:none">
+        <div class="check-title${done?' done':''}"${has?` data-ex-key="${ck}"`:''}>${ex.name}</div>
+        ${ex.sets>1?`<div class="check-detail">${ex.sets}x${ex.reps}${ex.rest?' rest '+ex.rest:''}</div>`:(ex.reps?`<div class="check-detail">${ex.reps}</div>`:'')}
+        ${ex.note?`<div class="check-note">${ex.note}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+
+  const wkLog = D.workoutLog[selectedDay] || '';
+
+  return `<div class="day-pills">${pills}</div>
+    <div style="padding:12px 14px 0">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-family:var(--serif);font-size:20px">${w.type}</div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--muted2);margin-top:3px">${w.duration} - ${w.location}</div>
+        </div>
+        <div class="intensity-badge" style="color:${ic};border:1px solid ${ic}40;margin-top:4px">${w.intensity}</div>
+      </div>
+      ${w.warmup?`<div class="phase-pill warm" style="margin:8px 0 0">Warm-up: ${w.warmup}</div>`:''}
+    </div>
+    <div class="sec-head"><div class="sec-line"></div><div class="sec-text">EXERCISES</div><div class="sec-line"></div></div>
+    <div class="card">${exRows}</div>
+    ${w.cooldown?`<div class="phase-pill cool" style="margin:6px 14px 0">Cool-down: ${w.cooldown}</div>`:''}
+    ${w.tip?`<div style="margin:8px 14px 0;padding:10px 12px;background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.15);border-radius:10px;font-size:12px;color:#fbbf24;line-height:1.5;font-style:italic">"${w.tip}"</div>`:''}
+    <div style="margin:8px 14px 0">
+      <div class="log-lbl" style="color:var(--amber)">WHAT I ACTUALLY DID TODAY</div>
+      <textarea class="log-input" rows="2" placeholder="e.g. 30 min walk with kids, no gym today..." data-wk-key="${selectedDay}" onblur="logWorkout(this)">${wkLog}</textarea>
+    </div>
+    <div style="height:12px"></div>`;
+}
+
+// ── FLEX TAB ──────────────────────────────────────────────────────────────────
+function renderFlex() {
+  const today = new Date().toISOString().split('T')[0];
+  const todayLog = D.flexLog[today] || '';
+
+  const cats = FLEX.map(cat => {
+    const routines = cat.routines.map(r => `
+      <div class="flex-routine">
+        <div class="flex-routine-name" style="color:${cat.color}">${r.name}</div>
+        <div class="flex-routine-dur">${r.dur.toUpperCase()}</div>
+        <div class="flex-routine-inst">${r.inst}</div>
+      </div>`).join('');
+    return `<div class="flex-cat">
+      <div class="flex-cat-hdr" data-action="toggleFlex" data-flex="${cat.key}">
+        <div style="font-size:22px;flex-shrink:0">${cat.icon}</div>
+        <div style="flex:1">
+          <div style="font-family:var(--serif);font-size:16px">${cat.title}</div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:1px">${cat.duration} - ${cat.routines.length} exercises</div>
+        </div>
+        <div id="fa-${cat.key}" style="font-size:10px;color:var(--muted)">v</div>
+      </div>
+      <div class="flex-cat-body" id="fb-${cat.key}">
+        <div style="padding:8px 14px;font-size:12px;color:var(--muted2);line-height:1.5;border-bottom:1px solid var(--border)">${cat.desc}</div>
+        ${routines}
+      </div>
+    </div>`;
+  }).join('');
+
+  return `
+    <div style="padding:14px 14px 0">
+      <div style="font-family:var(--serif);font-size:22px">Golf Flex and Home</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:2px">Yoga - Mobility - Breathing - Balance</div>
+    </div>
+    <div style="margin:8px 14px 0;padding:10px 12px;background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);border-radius:10px;font-size:12px;color:var(--muted2);line-height:1.5">
+      Even 10 min of hip mobility and 5 min of box breathing before a round is measurably better than nothing. Tap any category for full instructions.
+    </div>
+    ${cats}
+    <div class="flex-log-area">
+      <div class="log-lbl" style="color:#a78bfa">LOG WHAT YOU DID TODAY</div>
+      <textarea class="log-input" rows="3" placeholder="e.g. 10 min hip mobility, 5 min box breathing, felt great..." data-flex-key="${today}" onblur="logFlex(this)">${todayLog}</textarea>
+      ${todayLog?'<div style="font-family:var(--mono);font-size:8px;color:var(--green);margin-top:4px">Logged for today</div>':''}
+    </div>
+    <div style="height:16px"></div>`;
+}
+
+// ── SHOP TAB ──────────────────────────────────────────────────────────────────
+function renderShop() {
+  const total = Object.values(SHOPPING).flat().length;
+  const done = Object.values(D.checkedShop).filter(Boolean).length;
+  let html = `<div style="padding:14px 14px 6px">
+    <div style="font-family:var(--serif);font-size:22px">Weekly Shopping List</div>
+    <div id="shop-lbl" style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:2px">${done}/${total} items</div>
+    <div style="margin-top:6px;height:3px;background:rgba(255,255,255,0.07);border-radius:4px;overflow:hidden">
+      <div id="shop-bar" style="height:100%;width:${total?done/total*100:0}%;background:linear-gradient(90deg,var(--green),var(--green2));border-radius:4px;transition:width 0.4s"></div>
+    </div>
+  </div>`;
+  Object.entries(SHOPPING).forEach(([cat, items]) => {
+    html += `<div class="sec-head"><div class="sec-line"></div><div class="sec-text">${cat}</div><div class="sec-line"></div></div>`;
+    items.forEach((item, i) => {
+      const key = cat+'-'+i;
+      const d = D.checkedShop[key];
+      html += `<div class="shop-item" data-action="shop" data-key="${key}">
+        <div class="shop-check${d?' done':''}" data-shop-key="${key}">${d?'v':''}</div>
+        <span class="shop-text${d?' done':''}" data-shop-key="${key}">${item}</span>
+      </div>`;
+    });
+  });
+  return html;
+}
+
+// ── WEEK TAB ──────────────────────────────────────────────────────────────────
+function renderWeek() {
+  const today = todayName();
+  const ds = daysSober();
+  const rows = DAYS.map(d => {
+    const w = WORKOUTS[d];
+    const m = MEALS[d];
+    const ic = IC[w.intensity] || '#9ca3af';
+    return `<div class="week-row${d===today?' today':''}" data-action="weekDay" data-day="${d}">
+      <div>
+        <div style="font-family:var(--serif);font-size:15px">${d}${d===today?' <span style="font-family:var(--mono);font-size:8px;background:var(--green);color:#000;padding:2px 5px;border-radius:6px;vertical-align:middle;margin-left:6px">TODAY</span>':''}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:1px">${m.theme}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:var(--mono);font-size:10px;color:${ic}">${w.type.split(' ').slice(0,2).join(' ')}</div>
+        <div style="font-family:var(--mono);font-size:8px;color:var(--muted)">${w.duration}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `
+    <div style="padding:14px 14px 6px">
+      <div style="font-family:var(--serif);font-size:22px">This Week</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:2px">Tap any day for details</div>
+    </div>
+    ${rows}
+    <div class="sober-card">
+      <div style="font-family:var(--mono);font-size:8px;color:var(--green);letter-spacing:0.14em;margin-bottom:6px">SOBRIETY COUNTER</div>
+      <div style="font-family:var(--serif);font-size:48px;color:var(--green);line-height:1">${ds}</div>
+      <div style="font-size:12px;color:var(--muted2);margin-top:6px;line-height:1.5">Days sober since October 5, 2025.<br>This is why your labs are improving.</div>
+      <div style="display:flex;justify-content:center;gap:24px;margin-top:12px">
+        <div style="text-align:center"><div style="font-family:var(--serif);font-size:20px">${Math.floor(ds/7)}</div><div style="font-family:var(--mono);font-size:8px;color:var(--muted)">WEEKS</div></div>
+        <div style="text-align:center"><div style="font-family:var(--serif);font-size:20px">${(ds/30.4).toFixed(1)}</div><div style="font-family:var(--mono);font-size:8px;color:var(--muted)">MONTHS</div></div>
+        <div style="text-align:center"><div style="font-family:var(--serif);font-size:20px">June</div><div style="font-family:var(--mono);font-size:8px;color:var(--muted)">NEXT CHECK</div></div>
+      </div>
+    </div>
+    <div style="height:12px"></div>`;
+}
+
+// ── PHOTOS TAB ────────────────────────────────────────────────────────────────
+function renderPhotos() {
+  const sorted = [...D.photos].sort((a,b) => new Date(b.date)-new Date(a.date));
+  let timeline = '';
+  if (sorted.length === 0) {
+    timeline = `<div class="photo-empty">
+      <div style="font-size:44px;margin-bottom:10px">📸</div>
+      <div style="font-family:var(--serif);font-size:18px;margin-bottom:6px">No photos yet</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.5">Tap the button above to take your first progress photo. One photo a week tells your whole story.</div>
+    </div>`;
+  } else {
+    timeline = sorted.map((p, i) => {
+      const d = new Date(p.date);
+      const ds = d.toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric',year:'numeric'});
+      return `<div class="photo-entry" data-action="openPhoto" data-id="${p.id}">
+        <img class="photo-thumb" src="${p.dataUrl}" loading="lazy"/>
+        <div class="photo-meta">
+          <div style="font-family:var(--mono);font-size:8px;color:var(--green);letter-spacing:0.1em">WEEK ${sorted.length-i} - ${ds.toUpperCase()}</div>
+          <div style="font-family:var(--serif);font-size:18px;margin-top:3px">${p.weight?p.weight+' lbs':'Weight not recorded'}</div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--muted2);margin-top:2px">Day ${p.daysSober} sober</div>
+          ${p.note?`<div style="font-size:12px;color:var(--muted2);margin-top:5px;font-style:italic">"${p.note}"</div>`:''}
+        </div>
+      </div>`;
+    }).join('');
+  }
+  return `
+    <div style="padding:14px 14px 0">
+      <div style="font-family:var(--serif);font-size:22px">Progress Photos</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:2px">${sorted.length} photo${sorted.length!==1?'s':''} - Waist up - Weekly</div>
+    </div>
+    <div class="photo-btn" onclick="openCamera()">
+      <div style="font-size:32px">📷</div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:0.1em">TAKE THIS WEEK S PHOTO</div>
+      <div style="font-size:11px;color:var(--muted)">Opens your camera directly</div>
+    </div>
+    ${timeline}
+    <div style="height:16px"></div>`;
+}
+
+// ── LOGGING ───────────────────────────────────────────────────────────────────
+function logMeal(el) {
+  const key = el.dataset.logKey;
+  D.mealLog[key] = el.value;
+  scheduleSync();
+}
+function logWorkout(el) {
+  const key = el.dataset.wkKey;
+  D.workoutLog[key] = el.value;
+  scheduleSync();
+}
+function logFlex(el) {
+  const key = el.dataset.flexKey;
+  D.flexLog[key] = el.value;
+  scheduleSync();
+}
+
+// ── PHOTO FUNCTIONS ───────────────────────────────────────────────────────────
+function openCamera() { document.getElementById('camera-input').click(); }
+document.getElementById('camera-input').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => { pendingPhotoUrl = ev.target.result; openPhotoForm(); };
+  reader.readAsDataURL(file);
+  this.value = '';
+});
+function openPhotoForm() {
+  const pf = document.getElementById('photo-form');
+  const prev = document.getElementById('pf-preview');
+  document.getElementById('pf-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('pf-weight').value = '';
+  document.getElementById('pf-note').value = '';
+  prev.src = pendingPhotoUrl;
+  prev.style.display = 'block';
+  pf.style.display = 'flex';
+}
+function closePhotoForm() { document.getElementById('photo-form').style.display='none'; pendingPhotoUrl=null; }
+function savePhoto() {
+  if (!pendingPhotoUrl) return;
+  const entry = {
+    id: Date.now().toString(),
+    dataUrl: pendingPhotoUrl,
+    date: (document.getElementById('pf-date').value ? new Date(document.getElementById('pf-date').value+'T12:00:00') : new Date()).toISOString(),
+    weight: document.getElementById('pf-weight').value.trim(),
+    note: document.getElementById('pf-note').value.trim(),
+    daysSober: daysSober()
+  };
+  D.photos.push(entry);
+  scheduleSync();
+  closePhotoForm();
+  render();
+}
+function openPhotoModal(id) {
+  const p = D.photos.find(x => x.id===id);
+  if (!p) return;
+  modalPhotoId = id;
+  const d = new Date(p.date);
+  document.getElementById('modal-img').src = p.dataUrl;
+  document.getElementById('modal-date').textContent = d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase() + ' - DAY ' + p.daysSober + ' SOBER';
+  document.getElementById('modal-meta').textContent = p.weight ? p.weight+' lbs' : 'Weight not recorded';
+  document.getElementById('modal-note').textContent = p.note || '';
+  document.getElementById('modal-delete-btn').onclick = deletePhoto;
+  document.getElementById('photo-modal').style.display = 'flex';
+}
+function closePhotoModal() { document.getElementById('photo-modal').style.display='none'; modalPhotoId=null; }
+function deletePhoto() {
+  if (!modalPhotoId) return;
+  if (!confirm('Delete this photo?')) return;
+  D.photos = D.photos.filter(p => p.id !== modalPhotoId);
+  scheduleSync();
+  closePhotoModal();
+  render();
+}
+
+// ── CLICK HANDLER ─────────────────────────────────────────────────────────────
+document.addEventListener('click', function(e) {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+
+  if (action === 'meal') {
+    const key = el.dataset.key;
+    D.checkedMeals[key] = !D.checkedMeals[key];
+    const c = document.querySelector(`.circle[data-meal-key="${key}"]`) || el;
+    if (c.classList.contains('circle')) { c.className='circle'+(D.checkedMeals[key]?' done':''); c.textContent=D.checkedMeals[key]?'v':''; }
+    updateHeader(); scheduleSync();
+
+  } else if (action === 'ex') {
+    const key = el.dataset.key;
+    const idx = parseInt(el.dataset.idx||'0');
+    D.checkedEx[key] = !D.checkedEx[key];
+    document.querySelectorAll(`[data-ex-key="${key}"]`).forEach(el2 => {
+      if (el2.classList.contains('circle')) { el2.className='circle'+(D.checkedEx[key]?' amber-done':' num'); el2.textContent=D.checkedEx[key]?'v':String(idx+1); }
+      if (el2.classList.contains('check-title')) { el2.className='check-title'+(D.checkedEx[key]?' done':''); }
+    });
+    updateHeader(); scheduleSync();
+
+  } else if (action === 'shop') {
+    const key = el.dataset.key;
+    D.checkedShop[key] = !D.checkedShop[key];
+    const box = document.querySelector(`.shop-check[data-shop-key="${key}"]`);
+    const txt = document.querySelector(`.shop-text[data-shop-key="${key}"]`);
+    if (box) { box.className='shop-check'+(D.checkedShop[key]?' done':''); box.textContent=D.checkedShop[key]?'v':''; }
+    if (txt) { txt.className='shop-text'+(D.checkedShop[key]?' done':''); }
+    const total=Object.values(SHOPPING).flat().length;
+    const done=Object.values(D.checkedShop).filter(Boolean).length;
+    const bar=document.getElementById('shop-bar'); const lbl=document.getElementById('shop-lbl');
+    if (bar) bar.style.width=(done/total*100)+'%';
+    if (lbl) lbl.textContent=done+'/'+total+' items';
+    scheduleSync();
+
+  } else if (action === 'toggleMeal') {
+    const k = el.dataset.meal;
+    const body = document.getElementById('mb-'+k);
+    const arrow = document.getElementById('ma-'+k);
+    if (!body) return;
+    const open = body.style.display==='block';
+    document.querySelectorAll('.meal-body').forEach(b => { b.style.display='none'; });
+    document.querySelectorAll('.meal-arrow,[id^="ma-"]').forEach(a => { if(a.style) a.textContent='v'; });
+    if (!open) { body.style.display='block'; if(arrow) arrow.textContent='^'; }
+
+  } else if (action === 'toggleFlex') {
+    const k = el.dataset.flex;
+    const body = document.getElementById('fb-'+k);
+    const arrow = document.getElementById('fa-'+k);
+    if (!body) return;
+    const open = body.style.display==='block';
+    body.style.display = open?'none':'block';
+    if (arrow) arrow.textContent = open?'v':'^';
+
+  } else if (action === 'dayM') {
+    selectedDay = el.dataset.day; expandedMeal=null; render();
+  } else if (action === 'dayW') {
+    selectedDay = el.dataset.day; render();
+  } else if (action === 'weekDay') {
+    selectedDay = el.dataset.day; switchTab('today');
+  } else if (action === 'openPhoto') {
+    openPhotoModal(el.dataset.id);
+  }
+});
+
+// ── TAB SWITCHING ─────────────────────────────────────────────────────────────
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.remove('active','amber','purple');
+    if (b.dataset.tab===tab) {
+      b.classList.add('active');
+      if (tab==='workout') b.classList.add('amber');
+      if (tab==='flex') b.classList.add('purple');
+    }
+  });
+  render();
+}
+</script>
+</body>
+</html>
